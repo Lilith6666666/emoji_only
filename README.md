@@ -3,6 +3,7 @@ Open source AI Dungeon scripting authored by Lilith6666666.
 
 ## What this script does
 - Forces visible AI output to emoji-only lines.
+- Expands each response into long emoji strings to aggressively use available output tokens.
 - Uses a configurable mode system:
 1. `pure_random` (default): random emoji line each turn.
 2. `react`: emoji reactions based on the player's last input.
@@ -32,7 +33,10 @@ Default content (auto-created if missing):
 mode=pure_random
 snark_level=3
 mute=n
+output_multiplier=4.5
 ```
+
+`output_multiplier` controls long emoji output size (range `0.5` to `20`).
 
 Read-only status card: `Emoji Only Status`  
 Updated each turn with current mode, snark level, and mute state.
@@ -42,6 +46,7 @@ Updated each turn with current mode, snark level, and mute state.
 - `😱 🚨 💨 🙄`
 - `🤔 ❓ 🌀`
 - `😬 🫠 🧍`
+- `😄 🎉 ✨ 😏 😄 🎉 ✨ 😏 😄 🎉 ✨ 😏 ...` (long repeated stream)
 
 ## Notes
 - `context.js` occasionally injects: `Tip: /emoji help`
